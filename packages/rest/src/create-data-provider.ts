@@ -51,7 +51,7 @@ export const createDataProvider = (
 
         const response = await ky(endpoint, {
           headers,
-          searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+          searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
         });
 
         const data = await options.getList.mapResponse(
@@ -75,7 +75,7 @@ export const createDataProvider = (
 
         const response = await ky(endpoint, {
           headers,
-          searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+          searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
         });
 
         const data = await options.getOne.mapResponse(response, params);
@@ -95,7 +95,7 @@ export const createDataProvider = (
 
             const response = await ky(endpoint, {
               headers,
-              searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+              searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
             });
 
             if (response.ok) {
@@ -127,7 +127,7 @@ export const createDataProvider = (
         const response = await ky(endpoint, {
           method: "post",
           headers,
-          searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+          searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
           body: JSON.stringify(body),
         });
 
@@ -157,7 +157,7 @@ export const createDataProvider = (
             const response = await ky(endpoint, {
               method: "post",
               headers,
-              searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+              searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
               body: JSON.stringify(body),
             });
 
@@ -199,7 +199,7 @@ export const createDataProvider = (
         const response = await ky(endpoint, {
           method,
           headers,
-          searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+          searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
           body: JSON.stringify(body),
         });
 
@@ -231,7 +231,7 @@ export const createDataProvider = (
             const response = await ky(endpoint, {
               method,
               headers,
-              searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+              searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
               body: JSON.stringify(body),
             });
 
@@ -265,7 +265,7 @@ export const createDataProvider = (
         const response = await ky(endpoint, {
           method: "delete",
           headers,
-          searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+          searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
         });
 
         if (response.ok) {
@@ -292,7 +292,7 @@ export const createDataProvider = (
             const response = await ky(endpoint, {
               method: "delete",
               headers,
-              searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+              searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
             });
 
             if (options.deleteMany.mapResponse) {
@@ -323,7 +323,7 @@ export const createDataProvider = (
         const query = await options.custom.buildQueryParams(params);
         if (query) {
           client = client.extend({
-            searchParams: qs.stringify(query, { encodeValuesOnly: true }),
+            searchParams: qs.stringify(query, { arrayFormat: "repeat", encodeValuesOnly: true }),
           });
         }
 
